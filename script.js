@@ -264,14 +264,42 @@ if (goalResetButton) {
 
 const contactForm = document.querySelector("#contact-form");
 const contactFormStatus = document.querySelector("#contact-form-status");
+const contactFields = contactForm
+  ? Array.from(contactForm.querySelectorAll("input[required], textarea[required]"))
+  : [];
+
+function validateContactField(field) {
+  const errorElement = document.querySelector(`#${field.id}-error`);
+  const label = contactForm.querySelector(`label[for="${field.id}"]`);
+  let message = "";
+
+  if (field.validity.valueMissing) {
+    message = `${label.textContent} is required.`;
+  } else if (field.validity.typeMismatch) {
+    message = "Enter a valid email address.";
+  }
+
+  field.setAttribute("aria-invalid", String(Boolean(message)));
+  if (errorElement) errorElement.textContent = message;
+  return !message;
+}
 
 if (contactForm && contactFormStatus) {
+  contactFields.forEach((field) => {
+    field.addEventListener("blur", () => validateContactField(field));
+    field.addEventListener("input", () => {
+      if (field.hasAttribute("aria-invalid")) validateContactField(field);
+    });
+  });
+
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
     contactFormStatus.textContent = "";
 
-    if (!contactForm.reportValidity()) {
-      contactFormStatus.textContent = "Please complete each field with a valid email address.";
+    const invalidField = contactFields.find((field) => !validateContactField(field));
+    if (invalidField) {
+      invalidField.focus();
+      contactFormStatus.textContent = "Please correct the highlighted fields.";
       return;
     }
 
@@ -286,3 +314,22 @@ if (contactForm && contactFormStatus) {
     window.location.href = `mailto:hello@example.com?subject=${subject}&body=${body}`;
   });
 }
+
+document.querySelectorAll("[data-copy-email]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const address = button.dataset.copyEmail;
+    const status = document.querySelector("#contact-form-status");
+
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      if (status) status.textContent = "Clipboard access is unavailable; select and copy the email address.";
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(address);
+      if (status) status.textContent = "Email address copied.";
+    } catch (error) {
+      if (status) status.textContent = "Could not copy the address; select and copy it instead.";
+    }
+  });
+});
