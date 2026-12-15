@@ -15,19 +15,34 @@ if (yearElement) {
 function closeMenu() {
   if (!menuToggle || !siteNav) return;
 
+  const wasOpen = menuToggle.getAttribute("aria-expanded") === "true";
   menuToggle.setAttribute("aria-expanded", "false");
   menuToggle.setAttribute("aria-label", "Open navigation");
   siteNav.classList.remove("is-open");
   document.body.classList.remove("menu-open");
+  syncMenuVisibility();
+  if (wasOpen) menuToggle.focus();
+}
+
+function syncMenuVisibility() {
+  if (!menuToggle || !siteNav) return;
+
+  const isMobile = window.matchMedia("(max-width: 740px)").matches;
+  const shouldHide = isMobile && menuToggle.getAttribute("aria-expanded") !== "true";
+  siteNav.inert = shouldHide;
+  siteNav.setAttribute("aria-hidden", String(shouldHide));
 }
 
 if (menuToggle && siteNav) {
+  syncMenuVisibility();
   menuToggle.addEventListener("click", () => {
     const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
     menuToggle.setAttribute("aria-expanded", String(!isOpen));
     menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
     siteNav.classList.toggle("is-open", !isOpen);
     document.body.classList.toggle("menu-open", !isOpen);
+    syncMenuVisibility();
+    if (!isOpen) siteNav.querySelector(".site-nav__link")?.focus();
   });
 
   navLinks.forEach((link) => {
@@ -35,7 +50,37 @@ if (menuToggle && siteNav) {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
+    if (menuToggle.getAttribute("aria-expanded") !== "true") return;
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeMenu();
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+    const firstLink = siteNav.querySelector(".site-nav__link");
+    const lastLink = siteNav.querySelector(".site-nav__link:last-of-type");
+
+    if (event.shiftKey && (document.activeElement === firstLink || document.activeElement === menuToggle)) {
+      event.preventDefault();
+      if (document.activeElement === menuToggle) lastLink?.focus();
+      else menuToggle.focus();
+    } else if (!event.shiftKey && (document.activeElement === lastLink || document.activeElement === menuToggle)) {
+      event.preventDefault();
+      if (document.activeElement === menuToggle) firstLink?.focus();
+      else menuToggle.focus();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.matchMedia("(min-width: 741px)").matches) {
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      siteNav.classList.remove("is-open");
+      document.body.classList.remove("menu-open");
+    }
+    syncMenuVisibility();
   });
 }
 
