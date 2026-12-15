@@ -167,10 +167,21 @@ document.querySelectorAll(".skills-detail").forEach((element) => {
 
 const projectFilters = document.querySelectorAll("[data-project-filter]");
 const projectCards = document.querySelectorAll(".project-card[data-category]");
+const projectResults = document.querySelector("#project-results");
+const projectEmptyState = document.querySelector("#project-empty");
+
+function updateProjectResults(visibleCount) {
+  if (projectResults) {
+    const label = visibleCount === 1 ? "project" : "projects";
+    projectResults.textContent = `Showing ${visibleCount} ${label}.`;
+  }
+  if (projectEmptyState) projectEmptyState.hidden = visibleCount > 0;
+}
 
 projectFilters.forEach((filter) => {
   filter.addEventListener("click", () => {
     const selectedCategory = filter.dataset.projectFilter;
+    let visibleCount = 0;
     projectFilters.forEach((button) => {
       const isSelected = button === filter;
       button.classList.toggle("is-active", isSelected);
@@ -183,9 +194,13 @@ projectFilters.forEach((filter) => {
       card.classList.toggle("is-filtered", !isVisible);
       if (isVisible) card.removeAttribute("aria-hidden");
       else card.setAttribute("aria-hidden", "true");
+      if (isVisible) visibleCount += 1;
     });
+    updateProjectResults(visibleCount);
   });
 });
+
+updateProjectResults(projectCards.length);
 
 const goalCheckboxes = document.querySelectorAll(".goal-check input[type='checkbox']");
 const goalProgress = document.querySelector(".goal-progress");

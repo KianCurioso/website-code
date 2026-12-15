@@ -2000,6 +2000,18 @@ button {
   margin: -27px 0 24px;
 }
 
+.project-results,
+.project-empty {
+  margin: 0 0 15px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.project-empty {
+  color: var(--accent);
+}
+
 .project-filter {
   padding: 8px 13px;
   border: 1px solid var(--line);
