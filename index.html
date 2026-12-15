@@ -494,7 +494,8 @@
               <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span aria-hidden="true">IN</span><span class="social-link__name">LinkedIn</span></a>
             </div>
           </div>
-          <form class="contact-form" id="contact-form" novalidate>
+          <form class="contact-form" id="contact-form" action="mailto:hello@example.com" method="post" enctype="text/plain">
+            <noscript><p class="contact-form__noscript">JavaScript is off. Submitting opens your email app; you can also use the email link above.</p></noscript>
             <label for="contact-name">Name</label>
             <input id="contact-name" name="name" autocomplete="name" aria-describedby="contact-name-error" required>
             <span class="contact-form__error" id="contact-name-error"></span>
