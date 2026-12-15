@@ -7,8 +7,16 @@
       name="description"
       content="Meet Kian: a personal profile, story, interests, goals, and ways to connect."
     />
+    <meta name="author" content="Kian" />
+    <meta property="og:title" content="Kian — A little more about me" />
+    <meta
+      property="og:description"
+      content="A personal profile, story, interests, and goals from Kian, an ICS student in Bukidnon, Philippines."
+    />
+    <meta property="og:type" content="profile" />
     <meta name="theme-color" content="#111313" />
     <title>Kian — A little more about me</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,6 +24,33 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kian",
+        "jobTitle": "Second-year ICS student",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Manolo Fortich, Bukidnon, Philippines"
+        },
+        "affiliation": {
+          "@type": "EducationalOrganization",
+          "name": "Northern Bukidnon State College"
+        },
+        "knowsAbout": [
+          "Programming",
+          "Books",
+          "Christian music",
+          "Call of Duty: Mobile"
+        ],
+        "sameAs": [
+          "https://github.com/KianCurioso",
+          "https://www.facebook.com/share/1A8QSggfeK/",
+          "https://www.instagram.com/kian_curioso?cnvx=YTBsd3JybHRtbnRq"
+        ]
+      }
+    </script>
     <script src="script.js" defer></script>
   </head>
   <body>
