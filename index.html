@@ -410,21 +410,25 @@
         <div class="goal-planner reveal">
           <div class="goal-planner__heading">
             <div><p class="eyebrow">MY CHECKLIST</p><h3>Small steps, bigger picture.</h3></div>
-            <p class="goal-progress-copy" aria-live="polite">Goals completed: <span id="goals-completed">0</span> of <span id="goals-total">6</span></p>
+            <div class="goal-planner__actions">
+              <p class="goal-progress-copy" aria-live="polite">Goals completed: <span id="goals-completed">0</span> of <span id="goals-total">6</span></p>
+              <button class="goal-reset" type="button">Reset checklist</button>
+            </div>
           </div>
           <div class="goal-progress" role="progressbar" aria-label="Goals completed" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span></span></div>
+          <p class="goal-storage-status" id="goal-storage-status" role="status" aria-live="polite"></p>
           <div class="goal-columns">
             <div class="goal-column">
               <h4>Short-term <span>THIS YEAR</span></h4>
-              <label class="goal-check"><input type="checkbox"><span>Keep learning in ICS</span></label>
-              <label class="goal-check"><input type="checkbox"><span>Finish a personal coding project</span></label>
-              <label class="goal-check"><input type="checkbox"><span>Build a steady study routine</span></label>
+              <label class="goal-check"><input type="checkbox" data-goal-id="short-study"><span>Keep learning in ICS</span></label>
+              <label class="goal-check"><input type="checkbox" data-goal-id="short-project"><span>Finish a personal coding project</span></label>
+              <label class="goal-check"><input type="checkbox" data-goal-id="short-routine"><span>Build a steady study routine</span></label>
             </div>
             <div class="goal-column">
               <h4>Long-term <span>5 YEARS</span></h4>
-              <label class="goal-check"><input type="checkbox"><span>Complete my studies</span></label>
-              <label class="goal-check"><input type="checkbox"><span>Grow into a career I’m proud of</span></label>
-              <label class="goal-check"><input type="checkbox"><span>Keep faith and learning part of my life</span></label>
+              <label class="goal-check"><input type="checkbox" data-goal-id="long-study"><span>Complete my studies</span></label>
+              <label class="goal-check"><input type="checkbox" data-goal-id="long-career"><span>Grow into a career I’m proud of</span></label>
+              <label class="goal-check"><input type="checkbox" data-goal-id="long-values"><span>Keep faith and learning part of my life</span></label>
             </div>
           </div>
         </div>

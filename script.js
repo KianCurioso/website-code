@@ -146,6 +146,29 @@ const goalCheckboxes = document.querySelectorAll(".goal-check input[type='checkb
 const goalProgress = document.querySelector(".goal-progress");
 const completedGoals = document.querySelector("#goals-completed");
 const totalGoals = document.querySelector("#goals-total");
+const goalResetButton = document.querySelector(".goal-reset");
+const goalStorageStatus = document.querySelector("#goal-storage-status");
+const goalStorageKey = "kian-portfolio-goals";
+
+function restoreGoalProgress() {
+  if (!goalStorageStatus) return;
+
+  try {
+    const savedGoals = localStorage.getItem(goalStorageKey);
+    if (!savedGoals) return;
+
+    const completedIds = JSON.parse(savedGoals);
+    if (!Array.isArray(completedIds) || completedIds.some((id) => typeof id !== "string")) {
+      throw new Error("Saved goal data has an invalid format.");
+    }
+
+    goalCheckboxes.forEach((checkbox) => {
+      checkbox.checked = completedIds.includes(checkbox.dataset.goalId);
+    });
+  } catch (error) {
+    goalStorageStatus.textContent = "Saved goals could not be restored in this browser.";
+  }
+}
 
 function updateGoalProgress() {
   if (!goalProgress || !completedGoals || !totalGoals) return;
@@ -159,10 +182,40 @@ function updateGoalProgress() {
   goalProgress.querySelector("span").style.width = total ? `${(completed / total) * 100}%` : "0";
 }
 
+function saveGoalProgress() {
+  if (!goalStorageStatus) return;
+
+  const completedIds = Array.from(goalCheckboxes)
+    .filter((checkbox) => checkbox.checked)
+    .map((checkbox) => checkbox.dataset.goalId);
+
+  try {
+    localStorage.setItem(goalStorageKey, JSON.stringify(completedIds));
+    goalStorageStatus.textContent = "Your checklist is saved on this device.";
+  } catch (error) {
+    goalStorageStatus.textContent = "Goal progress changed, but this browser could not save it.";
+  }
+}
+
+restoreGoalProgress();
 goalCheckboxes.forEach((checkbox) => {
-  checkbox.addEventListener("change", updateGoalProgress);
+  checkbox.addEventListener("change", () => {
+    updateGoalProgress();
+    saveGoalProgress();
+  });
 });
 updateGoalProgress();
+
+if (goalResetButton) {
+  goalResetButton.addEventListener("click", () => {
+    goalCheckboxes.forEach((checkbox) => {
+      checkbox.checked = false;
+    });
+    updateGoalProgress();
+    saveGoalProgress();
+    if (goalStorageStatus) goalStorageStatus.textContent = "Checklist reset.";
+  });
+}
 
 const contactForm = document.querySelector("#contact-form");
 const contactFormStatus = document.querySelector("#contact-form-status");

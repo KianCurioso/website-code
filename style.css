@@ -2116,6 +2116,36 @@ button {
   margin-bottom: 19px;
 }
 
+.goal-planner__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.goal-reset {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+
+.goal-reset:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.goal-storage-status {
+  min-height: 16px;
+  margin: -17px 0 15px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
 .goal-planner__heading h3 {
   margin: 8px 0 0;
   font-family: var(--font-display);
@@ -2342,6 +2372,11 @@ button {
   .goal-planner__heading {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .goal-planner__actions {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .contact__details {
