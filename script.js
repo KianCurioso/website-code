@@ -6,6 +6,7 @@ const navLinks = document.querySelectorAll(".site-nav__link");
 const progressBar = document.querySelector(".scroll-progress__bar");
 const sections = document.querySelectorAll("main .page-section[id]");
 const yearElement = document.querySelector("#current-year");
+const sectionCounter = document.querySelector(".hero__index");
 
 if (yearElement) {
   yearElement.textContent = String(new Date().getFullYear());
@@ -69,17 +70,23 @@ if ("IntersectionObserver" in window) {
 
   const sectionObserver = new IntersectionObserver(
     (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
+      const currentEntry = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
+      if (!currentEntry) return;
 
-        const currentId = entry.target.id;
-        navLinks.forEach((link) => {
-          const isCurrent = link.getAttribute("href") === `#${currentId}`;
-          link.classList.toggle("is-active", isCurrent);
-          if (isCurrent) link.setAttribute("aria-current", "location");
-          else link.removeAttribute("aria-current");
-        });
+      const currentId = currentEntry.target.id;
+      navLinks.forEach((link) => {
+        const isCurrent = link.getAttribute("href") === `#${currentId}`;
+        link.classList.toggle("is-active", isCurrent);
+        if (isCurrent) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
       });
+
+      if (sectionCounter) {
+        const sectionIndex = Array.from(sections).indexOf(currentEntry.target) + 1;
+        sectionCounter.textContent = `${String(sectionIndex).padStart(2, "0")} / ${String(sections.length).padStart(2, "0")}`;
+      }
     },
     { rootMargin: "-30% 0px -55% 0px" }
   );
@@ -88,5 +95,96 @@ if ("IntersectionObserver" in window) {
 } else {
   document.querySelectorAll(".reveal").forEach((element) => {
     element.classList.add("is-visible");
+  });
+}
+
+const skillFillObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.querySelectorAll("[data-fill]").forEach((fill) => {
+          fill.style.setProperty("--skill-fill", `${fill.dataset.fill}%`);
+        });
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.2 })
+  : null;
+
+document.querySelectorAll(".skills-detail").forEach((element) => {
+  if (skillFillObserver) skillFillObserver.observe(element);
+  else {
+    element.classList.add("is-visible");
+    element.querySelectorAll("[data-fill]").forEach((fill) => {
+      fill.style.setProperty("--skill-fill", `${fill.dataset.fill}%`);
+    });
+  }
+});
+
+const projectFilters = document.querySelectorAll("[data-project-filter]");
+const projectCards = document.querySelectorAll(".project-card[data-category]");
+
+projectFilters.forEach((filter) => {
+  filter.addEventListener("click", () => {
+    const selectedCategory = filter.dataset.projectFilter;
+    projectFilters.forEach((button) => {
+      const isSelected = button === filter;
+      button.classList.toggle("is-active", isSelected);
+      button.setAttribute("aria-pressed", String(isSelected));
+    });
+
+    projectCards.forEach((card) => {
+      const categories = card.dataset.category.split(/\s+/);
+      const isVisible = selectedCategory === "all" || categories.includes(selectedCategory);
+      card.classList.toggle("is-filtered", !isVisible);
+      if (isVisible) card.removeAttribute("aria-hidden");
+      else card.setAttribute("aria-hidden", "true");
+    });
+  });
+});
+
+const goalCheckboxes = document.querySelectorAll(".goal-check input[type='checkbox']");
+const goalProgress = document.querySelector(".goal-progress");
+const completedGoals = document.querySelector("#goals-completed");
+const totalGoals = document.querySelector("#goals-total");
+
+function updateGoalProgress() {
+  if (!goalProgress || !completedGoals || !totalGoals) return;
+
+  const completed = Array.from(goalCheckboxes).filter((checkbox) => checkbox.checked).length;
+  const total = goalCheckboxes.length;
+  completedGoals.textContent = String(completed);
+  totalGoals.textContent = String(total);
+  goalProgress.setAttribute("aria-valuemax", String(total));
+  goalProgress.setAttribute("aria-valuenow", String(completed));
+  goalProgress.querySelector("span").style.width = total ? `${(completed / total) * 100}%` : "0";
+}
+
+goalCheckboxes.forEach((checkbox) => {
+  checkbox.addEventListener("change", updateGoalProgress);
+});
+updateGoalProgress();
+
+const contactForm = document.querySelector("#contact-form");
+const contactFormStatus = document.querySelector("#contact-form-status");
+
+if (contactForm && contactFormStatus) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    contactFormStatus.textContent = "";
+
+    if (!contactForm.reportValidity()) {
+      contactFormStatus.textContent = "Please complete each field with a valid email address.";
+      return;
+    }
+
+    const formData = new FormData(contactForm);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+    const subject = encodeURIComponent(`Portfolio message from ${name}`);
+    const body = encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email}`);
+
+    contactFormStatus.textContent = "Your email app should open with your message ready to send.";
+    window.location.href = `mailto:hello@example.com?subject=${subject}&body=${body}`;
   });
 }
