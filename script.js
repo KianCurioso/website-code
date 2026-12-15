@@ -300,6 +300,7 @@ function validateContactField(field) {
 }
 
 if (contactForm && contactFormStatus) {
+  contactForm.noValidate = true;
   contactFields.forEach((field) => {
     field.addEventListener("blur", () => validateContactField(field));
     field.addEventListener("input", () => {

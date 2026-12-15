@@ -2460,6 +2460,13 @@ button {
   gap: 9px;
 }
 
+.contact-form__noscript {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
 .contact-form label {
   margin-top: 8px;
   color: #b7bab1;
