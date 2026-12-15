@@ -1418,8 +1418,8 @@ button {
     position: relative;
     z-index: 2;
     display: flex;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     align-items: center;
     justify-content: center;
     flex-direction: column;
@@ -2154,6 +2154,7 @@ button {
 }
 
 .project-filter {
+  min-height: 44px;
   padding: 8px 13px;
   border: 1px solid var(--line);
   background: transparent;
@@ -2276,7 +2277,7 @@ button {
 }
 
 .goal-reset {
-  min-height: 36px;
+  min-height: 44px;
   padding: 6px 10px;
   border: 1px solid var(--line);
   background: transparent;
@@ -2358,7 +2359,7 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 37px;
+  min-height: 44px;
   border-top: 1px solid var(--line);
   color: #c3c5bd;
   cursor: pointer;
@@ -2439,7 +2440,7 @@ button {
 }
 
 .copy-email {
-  min-height: 40px;
+  min-height: 44px;
   margin: 8px 0 8px;
   padding: 7px 10px;
   border: 1px solid var(--line);
