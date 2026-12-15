@@ -1744,6 +1744,147 @@ button {
   }
 }
 
+@media print {
+  @page {
+    margin: 0.65in;
+  }
+
+  html,
+  body {
+    min-width: 0;
+    background: #fff !important;
+    color: #171a16 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .site-header,
+  .scroll-progress,
+  .hero__grain,
+  .hero__scroll,
+  .hero__index,
+  .section-index,
+  .menu-toggle,
+  .project-filters,
+  .goal-reset,
+  .copy-email,
+  .site-footer__top {
+    display: none !important;
+  }
+
+  .page-section,
+  .section-wrap,
+  .hero,
+  .section-wrap--soft {
+    min-height: 0;
+    padding: 24px 0;
+    overflow: visible;
+    background: #fff !important;
+    color: #171a16 !important;
+  }
+
+  .hero {
+    display: block;
+    max-height: none;
+  }
+
+  .hero__content {
+    width: 100%;
+    animation: none;
+  }
+
+  .hero h1,
+  .section-heading h2,
+  .contact__top h2,
+  .about-card h3,
+  .timeline-item__body h3,
+  .journey-milestone h3,
+  .project-card__info h3,
+  .interest-card h3,
+  .goal-item h3 {
+    color: #171a16 !important;
+  }
+
+  .text-accent,
+  .hero__period,
+  .section-number,
+  .journey-milestone__date {
+    color: #4b681b !important;
+  }
+
+  .eyebrow,
+  .hero__intro,
+  .about__copy,
+  .section-description,
+  .timeline-item__body p,
+  .journey-milestone p,
+  .project-card__info p,
+  .interest-card p,
+  .goal-item p,
+  .contact__intro,
+  .contact__socials > p:not(.eyebrow) {
+    color: #3e433b !important;
+  }
+
+  .hero-art {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 170px;
+    margin: 24px auto 0;
+    transform: none;
+    animation: none;
+  }
+
+  .about-card,
+  .about-fact,
+  .skill-card,
+  .skills-detail,
+  .project-card,
+  .interest-card,
+  .goals__feature,
+  .goal-planner,
+  .contact-form input,
+  .contact-form textarea {
+    border-color: #b7bcb2;
+    background: #fff !important;
+    color: #171a16 !important;
+    box-shadow: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    break-inside: avoid;
+  }
+
+  .project-card,
+  .about-fact,
+  .interest-card,
+  .goal-column,
+  .timeline-item,
+  .journey-milestone {
+    break-inside: avoid;
+  }
+
+  .project-card.is-filtered {
+    display: block !important;
+  }
+
+  .contact {
+    min-height: 0;
+  }
+
+  .site-footer {
+    border-color: #b7bcb2;
+    color: #3e433b;
+  }
+
+  a {
+    color: #304b0f !important;
+    text-decoration: underline;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
