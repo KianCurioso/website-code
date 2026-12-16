@@ -1,0 +1,2 @@
+.hero { min-height: max(700px, 100svh); }
+.category-overview { background: var(--page-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
