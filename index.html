@@ -24,6 +24,10 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="Kian-PORTFOLIO/vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="Kian-PORTFOLIO/css/campus-map.css" />
+    <script src="Kian-PORTFOLIO/vendor/leaflet/leaflet.js" defer></script>
+    <script src="Kian-PORTFOLIO/js/campus-map.js" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -544,6 +548,10 @@
             <p class="contact-form__status" id="contact-form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
+        <section class="campus-map" data-locations="Kian-PORTFOLIO/campus-map.json" aria-label="NBSC campus map">
+          <div class="campus-map__canvas" id="campus-map-canvas" role="region" aria-label="Interactive Northern Bukidnon State College campus map"></div>
+          <p class="campus-map__status" role="status">Loading campus locations…</p>
+        </section>
         <div class="contact__bottom reveal">
           <span class="contact__signoff">Thanks for stopping by<span class="text-accent">.</span></span>
           <span class="contact__location">MADE WITH CARE, BY KIAN <span>✳</span></span>
