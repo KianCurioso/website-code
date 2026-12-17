@@ -1,64 +1,62 @@
 [
   {
-    "name": "Student Welfare and Development Center",
-    "title": "SWDC",
-    "lat": 8.360048277234208,
-    "lng": 124.86891950602732,
-    "img": "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHg2Z3RrZTY2MXo3bHcwYmIwbmhpbm5zZWdjYWFhdzFvN2h5eWp0aiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/WRv5bf1xXFblSX7nLL/giphy.gif"
+    "name": "Northern Bukidnon State College (NBSC)",
+    "title": "NBSC",
+    "lat": 8.3602769,
+    "lng": 124.8683567
   },
   {
-    "name": "NBSC Covered Court",
-    "title": "NBSC CC",
-    "lat": 8.359453846259525,
-    "lng": 124.868423297350571,
-    "img": "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXI5dXh4bDFpb3I1MjAxamI5eG5jZ3R2MnBzbHB4MDBpd3JpdTVoYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xT5LMwlfd7jHilyWsg/giphy.gif"
+    "name": "Jollibee Manolo Fortich",
+    "title": "Jollibee",
+    "lat": 8.3673813,
+    "lng": 124.8653005
   },
   {
-    "name": "NBSC Clinic",
-    "title": "Clinic",
-    "lat": 8.3591929,
-    "lng": 124.8682132
+    "name": "Immaculate Conception Church",
+    "title": "Church",
+    "lat": 8.3685484,
+    "lng": 124.8658339
   },
   {
-    "name": "NBSC Learning Resource Center",
-    "title": "Learning Resource Center",
-    "lat": 8.3592607,
-    "lng": 124.8678018
+    "name": "Manolo Fortich Municipal Police Station",
+    "title": "Police Station",
+    "lat": 8.3695445,
+    "lng": 124.8680586
   },
   {
-    "name": "Institute for Business Management Building",
-    "title": "Business Management",
-    "lat": 8.3590991,
-    "lng": 124.8685618
+    "name": "Manolo Fortich Fire Station",
+    "title": "Fire Station",
+    "lat": 8.3693533,
+    "lng": 124.8679534
   },
   {
-    "name": "Central Administration Building",
-    "title": "Administration",
-    "lat": 8.3608269,
-    "lng": 124.8694459
+    "name": "Mangima",
+    "title": "Mangima",
+    "lat": 8.3768973,
+    "lng": 124.880947
   },
   {
-    "name": "NBSC General Service Bay",
-    "title": "Service Bay",
-    "lat": 8.3594783,
-    "lng": 124.8672106
+    "name": "Lingion",
+    "title": "Lingion",
+    "lat": 8.4030713,
+    "lng": 124.8890161
   },
   {
-    "name": "Dean",
-    "title": "Dean",
-    "lat": 8.3596324,
-    "lng": 124.8691782
+    "name": "Dicklum",
+    "title": "Dicklum",
+    "lat": 8.3725416,
+    "lng": 124.8492949
   },
   {
-    "name": "Evaluation",
-    "title": "Evaluation",
-    "lat": 8.3596834,
-    "lng": 124.8691896
+    "name": "7-Eleven Manolo Fortich",
+    "title": "7-Eleven",
+    "lat": 8.367523,
+    "lng": 124.865108
   },
   {
-    "name": "Laboratory",
-    "title": "Laboratory",
-    "lat": 8.3597305,
-    "lng": 124.8692
+    "name": "Manolo Fortich Municipal Hall",
+    "title": "Municipal Hall",
+    "lat": 8.3717309,
+    "lng": 124.8565153
   }
 ]
