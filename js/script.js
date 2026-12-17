@@ -249,3 +249,36 @@ document.querySelectorAll("[data-copy-email]").forEach((button) => {
   });
 });
 
+const tiltMedia = window.matchMedia("(hover: hover) and (pointer: fine)");
+const reducedMotionMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if (tiltMedia.matches && !reducedMotionMedia.matches) {
+  const motionCards = document.querySelectorAll(
+    ".category-card, .about-card, .about-fact, .skill-card, .project-card, .interest-card, .skills-detail, .goal-planner"
+  );
+
+  motionCards.forEach((card) => {
+    card.classList.add("tilt-surface");
+    card.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+
+      const bounds = card.getBoundingClientRect();
+      const horizontalPosition = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const verticalPosition = (event.clientY - bounds.top) / bounds.height - 0.5;
+      const rotateX = (-verticalPosition * 4).toFixed(2);
+      const rotateY = (horizontalPosition * 4).toFixed(2);
+
+      card.classList.add("is-tilting");
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+    });
+
+    const resetTilt = () => {
+      card.classList.remove("is-tilting");
+      card.style.removeProperty("transform");
+    };
+
+    card.addEventListener("pointerleave", resetTilt);
+    card.addEventListener("pointercancel", resetTilt);
+  });
+}
+

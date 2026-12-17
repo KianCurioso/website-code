@@ -2745,3 +2745,61 @@ button {
     margin-bottom: -10px !important;
   }
 }
+
+body {
+  isolation: isolate;
+}
+
+body::before {
+  position: fixed;
+  z-index: 2;
+  inset: -18%;
+  background:
+    radial-gradient(ellipse at 18% 28%, rgba(140, 190, 66, 0.3), transparent 31%),
+    radial-gradient(ellipse at 82% 40%, rgba(36, 132, 117, 0.25), transparent 30%),
+    radial-gradient(ellipse at 51% 84%, rgba(163, 117, 50, 0.17), transparent 34%);
+  opacity: 0.42;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: ambient-drift 28s ease-in-out infinite alternate;
+  content: "";
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(0.98);
+  }
+  50% {
+    transform: translate3d(1.5%, 1%, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(-0.5%, 1.5%, 0) scale(1);
+  }
+}
+
+.tilt-surface {
+  transform-style: preserve-3d;
+}
+
+.tilt-surface.is-tilting {
+  transition: none !important;
+}
+
+.about-card.tilt-surface,
+.about-fact.tilt-surface,
+.skills-detail.tilt-surface,
+.goal-planner.tilt-surface {
+  transition: transform 220ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+}
